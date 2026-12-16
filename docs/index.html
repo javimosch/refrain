@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>refrain: game audio from a text file</title><meta name="description" content="Game sound effects and loopable music from a short text file. Free for noncommercial use; commercial use needs a licence.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="refrain: game audio from a text file"><meta property="og:description" content="Game sound effects and loopable music from a short text file. Free for noncommercial use; commercial use needs a licence."><meta property="og:url" content="https://javimosch.github.io/refrain/"><meta property="og:image" content="https://javimosch.github.io/refrain/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#0f211b;font:16.5px/1.6 system-ui,sans-serif}
+.w{max-width:920px;margin:0 auto;padding:0 20px}header{display:flex;gap:28px;align-items:center;padding-top:56px;flex-wrap:wrap}
+h1{font-size:56px;line-height:1;margin:0 0 8px;letter-spacing:-.03em}h2{margin:56px 0 16px;font-size:28px}
+a{color:#12503c}.btn{display:inline-block;background:#12503c;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:9px;margin-right:10px}
+pre{background:#0f211b;color:#dcece4;padding:20px;border-radius:14px;overflow-x:auto;font-size:13.5px}code{font-family:ui-monospace,Menlo,monospace}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{background:#fff;border:1px solid #dbe0d8;border-radius:14px;padding:18px}.card h3{margin:0 0 4px}.card p{margin:0 0 10px;color:#3b4f47}audio{width:100%}
+.note{border-left:5px solid #ff5d3b;background:#fff;padding:14px 18px;border-radius:8px}footer{margin:64px 0 32px;font-size:14px;color:#3b4f47}
+</style></head><body><div class="w">
+<header><img src="icon.svg" width="140" height="140" alt="refrain"><div><h1>refrain</h1><p>Game sound effects and loopable music from a short text file, written for coding agents. One Linux binary, no samples.</p>
+<a class="btn" href="https://github.com/javimosch/refrain/releases/latest">Download</a><a href="https://github.com/javimosch/refrain">GitHub</a></div></header>
+<p class="note">Early version (0.3). Linux x86-64 only. Free for noncommercial use. <strong>Commercial use, including shipping its sounds in a commercial project, needs a licence</strong> (<a href="https://github.com/javimosch/refrain/blob/master/COMMERCIAL.md">terms</a>). It is not open source.</p>
+<h2>Listen</h2><div class="g"><div class="card"><h3>Synthwave</h3><p>Detuned chords, filtered bass, ducking kick.</p><audio controls loop preload="none" src="refrain-synthwave.mp4" aria-label="Synthwave sample"></audio></div><div class="card"><h3>Lo-fi</h3><p>Electric piano, swung drums, crackle.</p><audio controls loop preload="none" src="refrain-lofi.mp4" aria-label="Lo-fi sample"></audio></div><div class="card"><h3>Fantasy</h3><p>Flute, plucked strings, light drum.</p><audio controls loop preload="none" src="refrain-fantasy.mp4" aria-label="Fantasy sample"></audio></div></div>
+<h2>Use</h2><pre><code>curl -fsSLO https://github.com/javimosch/refrain/releases/latest/download/refrain-linux-x86_64
+chmod +x refrain-linux-x86_64 &amp;&amp; ./refrain-linux-x86_64 install
+
+refrain new --style lofi --seed 7          # writes lofi_7.ref
+refrain render lofi_7.ref --out out --stems
+refrain check out/*.wav                    # peak, loudness, clipping, loop join</code></pre>
+<h2>What it does</h2><div class="g">
+<div class="card"><h3>Adaptive layers</h3><p>Calm, tension and combat stems of the same length, to fade between in your game.</p></div>
+<div class="card"><h3>Loop points</h3><p>Music WAVs carry them, so Godot loops them by default. OGG output needs ffmpeg.</p></div>
+<div class="card"><h3>Effect variants</h3><p>Several slightly different footsteps or hits from one definition.</p></div>
+<div class="card"><h3>Six styles</h3><p>chiptune, synthwave, lofi, cinematic, ambient, fantasy. The same file and seed give the same audio.</p></div></div>
+<p>All instruments are synthesized, so strings, brass and flute sound synthetic.</p>
+<p>It sends anonymous usage counts; <code>REFRAIN_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> turns them off (<a href="https://github.com/javimosch/refrain#telemetry">what is sent</a>).</p>
+<footer>More from <a href="https://machin-technologies.intrane.fr">Machin Technologies</a> · part of <a href="https://intrane.fr">intrane</a></footer>
+</div></body></html>
