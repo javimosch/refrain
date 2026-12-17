@@ -35,6 +35,22 @@ The layers have the same length and add up to the mix (before its limiter). In G
 
 WAV music carries its loop points (Godot reads them by default). For OGG, tick **Loop** in Godot's import settings.
 
+## Layer recordings
+
+Synthesis alone does not make a convincing gunshot or explosion. `sample` layers a real recording into an `sfx` block, so you bring
+the recordings (CC0 or licensed: refrain ships none) and refrain does the layering, timing, pitch, filtering, distance, echo and variants:
+
+    sfx tank_gun
+      sample raw/gun_close.wav gain 1.0
+      sample raw/boom_low.wav at 0.02 pitch 0.8 low 600
+      brown dur 2 decay 0.5 low 250 gain 0.4        # synthetic rumble under the recording
+      reverb 0.3
+      echo 0.45 0.2 0.25
+
+`FILE` is relative to the `.ref` file. WAV (16 or 24-bit) loads directly; ogg, flac, mp3 and float WAV need ffmpeg. Keys: `skip S` (start inside
+the recording), `pitch RATIO` (or a glide, `pitch 2>0.5`), and the usual `at`, `dur`, `gain`, `low`, `high`, `drive`, `pan`, `attack`, `decay`. With no `dur` the whole recording plays.
+`--variants N` changes the pitch and level of each layer slightly. `pink`, `brown` and `crackle` (sparse clicks) add synthetic layers. Any layer can have a resonant filter sweep (`from HZ low HZ res 0.9`) and tremolo (`am HZ DEPTH`) for whines and buzzes.
+
 Styles: chiptune, synthwave, lofi, cinematic, ambient, fantasy.
 
 `refrain check out/*.wav [--image]` reports peak, loudness (LUFS), clipping and the loop join.
